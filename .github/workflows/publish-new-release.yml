@@ -10,10 +10,11 @@ on:
 jobs:
   release:
     name: Publish new release
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     # only merged pull requests that begin with 'release/' or 'hotfix/' must trigger this job
-    if: github.event.pull_request.merged == true &&
-      (contains(github.event.pull_request.head.ref, 'release/') || contains(github.event.pull_request.head.ref, 'hotfix/'))
+    if: github.event.pull_request.merged == true && 
+      (contains(github.event.pull_request.head.ref, 'release/') || 
+      contains(github.event.pull_request.head.ref, 'hotfix/'))
     permissions:
       contents: write
 

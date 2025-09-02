@@ -1,13 +1,10 @@
 name: Test
 
-on:
-  push:
-    branches: [develop, master]
-  pull_request:
+on: push
 
 jobs:
   Unit-Tests:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         node-version: [18.x, 20.x, 22.x]
@@ -24,7 +21,7 @@ jobs:
 
   Regression:
     needs: Unit-Tests
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         node-version: [18.x, 20.x, 22.x]
